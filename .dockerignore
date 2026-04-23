@@ -8,7 +8,6 @@ dist
 *.log
 .DS_Store
 eval-output
-examples
 # Dev artifacts at repo root — not needed in the image
 ats.txt
 ats-fr.txt

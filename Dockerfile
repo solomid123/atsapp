@@ -59,6 +59,12 @@ COPY packages ./packages
 
 RUN npm run build
 
+# Copy static web assets + examples into dist/ so the compiled server
+# can resolve PUBLIC_DIR (../web) and EXAMPLES_DIR (../../examples)
+# relative to /app/dist/apps/api/index.js at runtime.
+COPY apps/web ./dist/apps/web
+COPY examples ./dist/examples
+
 # --- Runtime --------------------------------------------------------------
 # Hugging Face Spaces routes traffic to port 7860 by default.
 # Render / Cloud Run / etc. will override PORT via env — this is just the default.
