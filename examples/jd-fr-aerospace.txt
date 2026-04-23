@@ -1,0 +1,30 @@
+Ingénieur Mécanique Senior — Machines Spéciales / Aéronautique & Défense
+Société : DriveForge Aerospace
+Lieu : Toulouse, France
+Type : CDI, temps plein
+
+Contexte
+DriveForge Aerospace est un équipementier de rang 1 spécialisé dans les machines spéciales pour l'assemblage de structures aéronautiques. Nous recherchons un(e) ingénieur(e) mécanique senior pour renforcer notre bureau d'études et piloter la conception de nouvelles lignes d'industrialisation.
+
+Responsabilités
+- Définir les gammes de fabrication et rédiger les cahiers des charges techniques pour de nouvelles machines spéciales destinées à l'assemblage aéronautique.
+- Concevoir des sous-ensembles mécaniques complexes en CAO (SolidWorks, CATIA V5), intégrant mécano-soudure, pièces mobiles et systèmes d'actionnement.
+- Réaliser des études de dimensionnement et des simulations par éléments finis (Ansys, Abaqus) pour valider la tenue mécanique et optimiser la masse des structures.
+- Piloter les devis de réalisation et d'industrialisation en lien avec les fournisseurs et les équipes achats.
+- Assurer la conformité aux normes aéronautiques (EN 9100) et à la directive machines.
+- Collaborer avec les équipes électriques, automatisme et qualité tout au long du cycle en V.
+
+Profil recherché
+- Bac+5 en ingénierie mécanique ou équivalent.
+- Minimum 5 ans d'expérience en conception de machines spéciales ou d'équipements industriels.
+- Expertise confirmée en SolidWorks et CATIA V5.
+- Maîtrise des simulations éléments finis (Ansys ou Abaqus).
+- Bonne connaissance de la cotation fonctionnelle (ISO GPS) et du dessin technique.
+- Expérience en rédaction de cahiers des charges et gestion de projet technique.
+- Anglais professionnel (B2 minimum).
+
+Atouts (nice-to-have)
+- Connaissance de la norme EN 9100 ou AS9100.
+- Expérience dans l'aéronautique, la défense ou le spatial.
+- Python pour l'automatisation de calculs paramétriques.
+- Lean manufacturing / 8D / AMDEC.

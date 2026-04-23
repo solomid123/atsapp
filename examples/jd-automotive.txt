@@ -1,0 +1,33 @@
+Senior Reliability Engineer — Automotive Powertrain
+DriveForge Automotive, Stuttgart, Germany
+
+About the role
+DriveForge Automotive is hiring a Senior Reliability Engineer to own the reliability of
+rotating and reciprocating powertrain components across our next-generation EV and hybrid
+platforms. You will embed with the manufacturing and product development teams to drive
+down warranty cost and improve mean time between failure.
+
+Responsibilities
+- Lead root-cause failure analyses on powertrain subassemblies and supplier components.
+- Own the FMEA process for new model introductions, including DFMEA and PFMEA.
+- Build and maintain predictive-maintenance programs on line-side rotating equipment
+  (motors, gearboxes, test rigs).
+- Partner with suppliers and Quality on 8D problem-solving and corrective actions.
+- Drive Lean Six Sigma improvement projects across the plant.
+
+Required skills
+- 3+ years reliability or maintenance engineering experience with rotating equipment.
+- Strong FMEA authoring skills (DFMEA / PFMEA).
+- Hands-on with vibration analysis and condition monitoring.
+- Lean Six Sigma Green Belt or higher.
+- Proficient in SolidWorks or equivalent CAD.
+- Familiarity with SAP PM or equivalent CMMS.
+- Root-cause analysis methodologies (8D, 5-Why, Ishikawa).
+
+Nice to have
+- Experience with EV powertrain components.
+- IATF 16949 exposure.
+- Python scripting for data analysis.
+
+We offer competitive salary, relocation assistance, and the chance to shape reliability
+strategy for a brand-new EV platform launching in 2027.

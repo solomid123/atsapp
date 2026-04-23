@@ -1,0 +1,17 @@
+node_modules/
+dist/
+.env
+.env.local
+*.log
+.DS_Store
+eval-output/
+
+# Dev artifacts at repo root — regenerated on demand, not versioned
+resume.html
+resume-fr.html
+resume-fr.pdf
+resume.pdf
+result.json
+result-fr.json
+ats.txt
+ats-fr.txt

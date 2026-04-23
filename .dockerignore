@@ -1,0 +1,19 @@
+node_modules
+dist
+.git
+.gitignore
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+eval-output
+examples
+# Dev artifacts at repo root — not needed in the image
+ats.txt
+ats-fr.txt
+resume.html
+resume-fr.html
+resume-fr.pdf
+result.json
+result-fr.json

@@ -1,0 +1,32 @@
+# Render Blueprint — https://render.com/docs/blueprint-spec
+# One-click deploy: https://dashboard.render.com/blueprints
+services:
+  - type: web
+    name: ats-tailor
+    runtime: docker
+    plan: starter            # 512 MB RAM / 0.5 CPU — minimum viable for Puppeteer
+    region: frankfurt        # change if you want (oregon, singapore, ohio, …)
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      # --- LLM (Azure AI Foundry) ---
+      - key: AZURE_OPENAI_ENDPOINT
+        sync: false          # set manually in the Render dashboard
+      - key: AZURE_OPENAI_API_KEY
+        sync: false
+      - key: AZURE_OPENAI_DEPLOYMENT
+        sync: false
+      - key: AZURE_OPENAI_DEPLOYMENT_REASONING
+        sync: false
+      - key: AZURE_OPENAI_DEPLOYMENT_FAST
+        sync: false
+      - key: AZURE_OPENAI_DEPLOYMENT_VERIFIER
+        sync: false
+      # --- Supabase ---
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false

@@ -1,0 +1,29 @@
+Badreddine Barki
+badreddinebarki@gmail.com · +33 7 58 55 15 24 · 14 rue de la 2e DB, Amiens, France
+
+PROFIL
+Ingénieur mécanique avec plus de 3 ans d'expérience en conception et développement de systèmes mécaniques et en R&D. Solide maîtrise des logiciels de CAO (SolidWorks, CATIA, Creo) et des méthodes de dimensionnement et de simulation par éléments finis. Habitué à analyser les besoins, rédiger des cahiers des charges, concevoir des sous-assemblages et gérer des projets depuis l'idée jusqu'à la mise en service. Rigoureux et créatif, je travaille en équipe pour concevoir des solutions innovantes respectant les normes et la directive machines.
+
+EXPÉRIENCE
+
+Ingénieur Mécanique — SLB GROUP, Abbeville, France
+2022-03 — 2025-07
+- Analysé les besoins et rédigé des cahiers des charges détaillés pour une nouvelle gamme de machines spéciales, réduisant les temps de développement de 20% et améliorant la clarté des exigences.
+- Conçu et modélisé en 3D plus de 50 pièces et sous-assemblages à l'aide de SolidWorks et Creo, en tenant compte des contraintes de mécano-soudure et des pièces mobiles.
+- Réalisé des simulations par éléments finis (Ansys, Abaqus) et optimisé les conceptions, obtenant une réduction de poids de 15% tout en augmentant la résistance de 25%.
+- Collaboré avec des équipes pluridisciplinaires (électrique, automatisme, qualité) pour assurer la faisabilité des projets et la conformité aux normes, réduisant les retards de production de 30%.
+
+Ingénieur R&D Stage — Nexteam, Amiens, France
+2021-04 — 2021-09
+- Développé un prototype de banc d'essai pour la caractérisation dynamique de structures composites, livré en 4 mois.
+- Rédigé un rapport technique de 60 pages documentant la méthodologie, les résultats expérimentaux et les recommandations pour l'industrialisation.
+
+FORMATION
+Diplôme d'Ingénieur, Mécanique et Énergétique — Université de Picardie Jules Verne (2018 — 2022)
+
+COMPÉTENCES
+SolidWorks, CATIA V5, Creo, Ansys, Abaqus, MATLAB, Python (bases), Éléments finis, Cotation fonctionnelle, Directive machines, Rédaction de cahiers des charges, Gestion de projet, Travail en équipe, Anglais (C1), Français (natif)
+
+CERTIFICATIONS
+- Formation SolidWorks avancé (Dassault Systèmes, 2021)
+- Secouriste du travail (SST, 2022)

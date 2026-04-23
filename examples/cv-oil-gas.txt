@@ -1,0 +1,35 @@
+AHMED HASSAN
+ahmed.hassan@example.com | +20 100 123 4567 | Cairo, Egypt
+
+SUMMARY
+Mechanical engineer with 4 years of hands-on experience in the oil and gas sector,
+specialising in rotating equipment, preventive maintenance, and reliability engineering.
+
+EXPERIENCE
+
+Reliability Engineer, PetroVantage Offshore
+Alexandria, Egypt — Oil and Gas
+2022-03 – present
+- Led root-cause failure analyses on centrifugal pumps and gas compressors, reducing unplanned downtime by 18% across two offshore platforms.
+- Designed and implemented a vibration-based predictive maintenance program using SKF condition-monitoring hardware for 42 rotating assets.
+- Authored 30+ Failure Mode and Effects Analysis (FMEA) reports and maintained a living risk register in SAP PM.
+- Collaborated with HSE to close 14 Management of Change cases related to pressure-vessel inspections under ASME Section VIII.
+
+Mechanical Engineer, Nile Downstream Refining
+Cairo, Egypt — Oil and Gas
+2020-09 – 2022-02
+- Supervised on-site overhauls of high-pressure heat exchangers and reciprocating compressors during annual shutdowns.
+- Used SolidWorks and AutoCAD to redesign bracket assemblies that eliminated a recurring fatigue crack, saving an estimated $120,000 per year.
+- Applied Lean Six Sigma (Green Belt) methodology to cut mean time to repair on pump seal failures from 36 to 14 hours.
+
+EDUCATION
+B.Sc. Mechanical Engineering, Cairo University (2016 – 2020)
+
+SKILLS
+SolidWorks, AutoCAD, SAP PM, SKF vibration analysis, FMEA, Lean Six Sigma Green Belt,
+ASME Section VIII, Root Cause Analysis, Preventive Maintenance, Rotating Equipment,
+MATLAB, Python (basic)
+
+CERTIFICATIONS
+- Lean Six Sigma Green Belt (ASQ, 2022)
+- Vibration Analyst Category I (Mobius Institute, 2023)

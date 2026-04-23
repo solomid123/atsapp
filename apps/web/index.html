@@ -1,0 +1,799 @@
+<!doctype html>
+<html lang="en" class="h-full">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>ATS.TAILOR // Cinematic Career Architect</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;500;700;900&family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+<link href="/motion.css" rel="stylesheet" />
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          surface:           "#05060a",
+          "surface-low":     "#07080d",
+          "surface-lowest":  "#0a0b11",
+          "surface-high":    "#14161e",
+          "surface-highest": "#1a1d27",
+          "on-surface":          "#ecedf0",
+          "on-surface-variant":  "#8b8d94",
+          outline: "#4a4c53",
+          primary:           "#00f0ff",
+          "primary-container": "#a97bff",
+          "primary-fixed":    "#0a1418",
+          "on-primary-fixed": "#ecedf0",
+          "tertiary-fixed":   "#0d0f16",
+          error:              "#ff4757",
+          "error-container":  "#2a0a0f",
+          "on-error-container": "#ff8d95",
+          success:            "#2dd4a7",
+          "success-container":"#0a1a15",
+        },
+        fontFamily: {
+          headline: ["Unbounded", "Space Grotesk", "sans-serif"],
+          body: ["Inter"],
+        },
+      },
+    },
+  };
+</script>
+<style>
+  :root {
+    color-scheme: dark;
+    --ink: #ecedf0;
+    --ink-dim: #8b8d94;
+    --ink-ghost: #4a4c53;
+    --bg: #030305;
+    --line: rgba(236,237,240,0.08);
+    --line-hi: rgba(236,237,240,0.18);
+    --accent: #00f0ff;
+    --accent-glow: rgba(0,240,255,0.35);
+    --violet: #a97bff;
+    --danger: #ff4757;
+    --ok: #2dd4a7;
+    --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  html, body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: Inter, system-ui, sans-serif;
+    min-height: 100%;
+  }
+  body::before {
+    content: "";
+    position: fixed; inset: 0;
+    background:
+      radial-gradient(1100px 600px at 18% -12%, rgba(0,240,255,.10), transparent 60%),
+      radial-gradient(900px 500px at 100% 112%, rgba(169,123,255,.09), transparent 60%),
+      linear-gradient(180deg, #030305 0%, #05060a 100%);
+    pointer-events: none; z-index: 0;
+  }
+  body::after {
+    content: "";
+    position: fixed; inset: 0;
+    background-image:
+      linear-gradient(rgba(236,237,240,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(236,237,240,0.03) 1px, transparent 1px);
+    background-size: 64px 64px;
+    -webkit-mask-image: radial-gradient(circle at 50% 40%, #000 30%, transparent 80%);
+            mask-image: radial-gradient(circle at 50% 40%, #000 30%, transparent 80%);
+    pointer-events: none; z-index: 0;
+  }
+
+  /* Typography tokens */
+  .display { font-family: "Unbounded", "Space Grotesk", system-ui, sans-serif; letter-spacing: -0.02em; }
+  .mono    { font-family: "JetBrains Mono", ui-monospace, monospace; }
+  .meta    {
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 10px; letter-spacing: 0.18em;
+    text-transform: uppercase; color: var(--ink-dim);
+  }
+
+  /* --- Panel with corner brackets --- */
+  .panel {
+    position: relative;
+    background: linear-gradient(180deg, rgba(236,237,240,0.018), rgba(236,237,240,0.004));
+    border: 1px solid var(--line);
+    border-radius: 2px;
+  }
+  .panel::before,
+  .panel::after,
+  .panel > .c3,
+  .panel > .c4 {
+    content: "";
+    position: absolute;
+    width: 12px; height: 12px;
+    border: 1px solid var(--accent);
+    pointer-events: none;
+    opacity: 0.85;
+  }
+  .panel::before { top: -1px; left:  -1px; border-width: 1px 0 0 1px; }
+  .panel::after  { top: -1px; right: -1px; border-width: 1px 1px 0 0; }
+  .panel > .c3   { bottom: -1px; left:  -1px; border-width: 0 0 1px 1px; }
+  .panel > .c4   { bottom: -1px; right: -1px; border-width: 0 1px 1px 0; }
+  .panel.halo::after,
+  .panel.halo::before { border-color: var(--accent); box-shadow: 0 0 12px var(--accent-glow); }
+
+  /* --- Rotating concentric rings behind hero --- */
+  .ring {
+    position: absolute; border: 1px dashed var(--line-hi);
+    border-radius: 50%; pointer-events: none;
+    animation: spin 42s linear infinite;
+  }
+  .ring::after {
+    content: ""; position: absolute;
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 10px var(--accent-glow);
+    top: -3px; left: 50%; transform: translateX(-50%);
+  }
+  .ring.reverse { animation-direction: reverse; animation-duration: 58s; }
+  .ring.solid { border-style: solid; border-color: var(--line); }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* --- Scan sweep overlay for "live" panels --- */
+  .sweep {
+    position: absolute; inset: 0; overflow: hidden;
+    pointer-events: none; opacity: 0.5;
+  }
+  .sweep::before {
+    content: ""; position: absolute;
+    left: 0; right: 0; top: -40%;
+    height: 40%;
+    background: linear-gradient(180deg, transparent, rgba(0,240,255,0.12), transparent);
+    animation: sweepY 5s linear infinite;
+  }
+  @keyframes sweepY {
+    0%   { transform: translateY(0); }
+    100% { transform: translateY(360%); }
+  }
+
+  /* --- CTA button (angled clip, sweep on hover) --- */
+  .btn-cta {
+    position: relative;
+    display: inline-flex; align-items: center; gap: 12px;
+    padding: 14px 28px;
+    background: #000;
+    color: var(--ink);
+    font-family: "Unbounded", "Space Grotesk", sans-serif;
+    font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;
+    font-size: 12px;
+    border: 1px solid var(--line-hi);
+    clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
+    cursor: pointer; overflow: hidden;
+    transition: color .25s, background .25s, border-color .25s;
+  }
+  .btn-cta::before {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(90deg, transparent, var(--accent-glow), transparent);
+    transform: translateX(-120%);
+    transition: transform .7s var(--ease);
+    pointer-events: none;
+  }
+  .btn-cta:not(:disabled):hover {
+    color: #000; background: var(--accent); border-color: var(--accent);
+  }
+  .btn-cta:not(:disabled):hover::before { transform: translateX(120%); }
+  .btn-cta:disabled { opacity: 0.4; cursor: not-allowed; }
+
+  /* --- Chip button (secondary control) --- */
+  .chip {
+    padding: 9px 14px;
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--ink-dim);
+    font-family: "JetBrains Mono", monospace;
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: color .2s, border-color .2s;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .chip:hover           { color: var(--ink); border-color: var(--line-hi); }
+  .chip[data-active]    { color: var(--accent); border-color: var(--accent); }
+  .chip.primary         { color: var(--accent); border-color: var(--accent); }
+
+  /* --- Tag (inline micro-badge) --- */
+  .tag {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 3px 8px;
+    border: 1px solid var(--line-hi);
+    font-family: "JetBrains Mono", monospace;
+    font-size: 9px; letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--ink-dim);
+  }
+  .tag.hot { color: var(--accent); border-color: var(--accent); }
+  .tag.ok  { color: var(--ok);     border-color: var(--ok); }
+  .tag.err { color: var(--danger); border-color: var(--danger); }
+  .tag.dot::before {
+    content: ""; width: 5px; height: 5px; background: currentColor;
+    border-radius: 50%;
+  }
+
+  /* --- Form controls --- */
+  textarea, input[type=text], input[type=email] {
+    background-color: transparent !important;
+    color: var(--ink);
+    border: 1px solid var(--line);
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 12px; line-height: 1.6;
+    padding: 14px; width: 100%; resize: vertical;
+    transition: border-color .2s, box-shadow .2s;
+    outline: none;
+  }
+  textarea::placeholder { color: var(--ink-ghost); }
+  textarea:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 1px var(--accent), 0 0 24px rgba(0,240,255,0.08);
+  }
+
+  /* --- Drop zone --- */
+  .drop-zone {
+    position: relative; transition: border-color .25s, background .25s;
+  }
+  .drop-zone:hover { border-color: var(--line-hi); }
+  .drop-zone.dragover {
+    border-color: var(--accent); background: rgba(0,240,255,0.04);
+  }
+
+  /* --- Stepper (dark, line-based) --- */
+  .step-item { color: var(--ink-ghost); transition: color .3s; }
+  .step-item[data-active="current"] { color: var(--accent); }
+  .step-item[data-active="past"]    { color: var(--ok); }
+  .step-dot {
+    width: 22px; height: 22px;
+    border: 1px solid currentColor;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 10px; font-weight: 700;
+    transition: background .25s, color .25s;
+  }
+  .step-item[data-active="current"] .step-dot { background: var(--accent); color: #000; }
+  .step-item[data-active="past"]    .step-dot { background: var(--ok);     color: #000; }
+
+  /* --- Segmented progress bar --- */
+  .seg-bar { display: flex; gap: 2px; height: 8px; margin: 12px 0 18px; }
+  .seg-bar span {
+    flex: 1; background: var(--line);
+    transition: background .3s, box-shadow .3s;
+  }
+  .seg-bar span.on {
+    background: var(--accent);
+    box-shadow: 0 0 8px var(--accent-glow);
+  }
+
+  /* --- Agent row --- */
+  .agent-row {
+    display: grid;
+    grid-template-columns: 24px 1fr auto;
+    gap: 10px; align-items: start;
+    padding: 9px 0;
+    border-top: 1px solid var(--line);
+    font-size: 11px;
+  }
+  .agent-row:first-child { border-top: 0; }
+  .agent-num {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 9px; line-height: 16px;
+    color: var(--ink-ghost); text-align: center;
+  }
+  .agent-name {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 11px; letter-spacing: 0.06em;
+    color: var(--ink-dim); text-transform: uppercase;
+  }
+  .agent-summary {
+    font-family: "Inter"; font-size: 11px; line-height: 1.5;
+    color: var(--ink-ghost); margin-top: 3px;
+    overflow: hidden; text-overflow: ellipsis;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+  }
+  .agent-status {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 9px; letter-spacing: 0.14em;
+    color: var(--ink-ghost); text-transform: uppercase;
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+  .agent-status::before {
+    content: ""; width: 6px; height: 6px; background: currentColor;
+  }
+  .agent-row[data-state="running"] .agent-name    { color: var(--accent); }
+  .agent-row[data-state="running"] .agent-num     { color: var(--accent); }
+  .agent-row[data-state="running"] .agent-status  { color: var(--accent); animation: blink 1s steps(2) infinite; }
+  .agent-row[data-state="done"]    .agent-name    { color: var(--ink); }
+  .agent-row[data-state="done"]    .agent-num     { color: var(--ok); }
+  .agent-row[data-state="done"]    .agent-status  { color: var(--ok); }
+  .agent-row[data-state="error"]   .agent-status  { color: var(--danger); }
+  @keyframes blink { 50% { opacity: .35; } }
+
+  /* --- Template card --- */
+  .tpl-card {
+    position: relative; padding: 22px 22px 26px;
+    border: 1px solid var(--line);
+    background: rgba(236,237,240,0.014);
+    cursor: pointer; text-align: left;
+    transition: border-color .25s, background .25s, transform .35s var(--ease);
+  }
+  .tpl-card:hover { border-color: var(--line-hi); transform: translateY(-2px); }
+  .tpl-card[data-selected="true"] {
+    border-color: var(--accent);
+    background: rgba(0,240,255,0.04);
+    box-shadow: inset 0 0 0 1px var(--accent), 0 0 32px rgba(0,240,255,0.06);
+  }
+  .tpl-card[data-selected="true"]::after {
+    content: "SELECTED"; position: absolute; top: 10px; right: 12px;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 9px; letter-spacing: 0.16em; color: var(--accent);
+  }
+  .tpl-mock {
+    margin-top: 14px;
+    height: 150px;
+    border: 1px solid var(--line);
+    overflow: hidden; position: relative;
+    background: #fff;
+  }
+
+  /* --- Preview frame wrapper --- */
+  .preview-shell {
+    position: relative;
+    padding: 28px 14px 14px;
+    border: 1px solid var(--line);
+    background: linear-gradient(180deg, rgba(236,237,240,0.018), rgba(236,237,240,0.004));
+  }
+  .preview-shell::before,
+  .preview-shell::after,
+  .preview-shell > .c3,
+  .preview-shell > .c4 {
+    content: ""; position: absolute; width: 14px; height: 14px;
+    border: 1px solid var(--accent); pointer-events: none;
+  }
+  .preview-shell::before { top: -1px; left:  -1px; border-width: 1px 0 0 1px; }
+  .preview-shell::after  { top: -1px; right: -1px; border-width: 1px 1px 0 0; }
+  .preview-shell > .c3   { bottom: -1px; left:  -1px; border-width: 0 0 1px 1px; }
+  .preview-shell > .c4   { bottom: -1px; right: -1px; border-width: 0 1px 1px 0; }
+
+  /* --- Stat block --- */
+  .stat {
+    padding: 18px; border: 1px solid var(--line);
+    background: rgba(236,237,240,0.012);
+  }
+  .stat .v {
+    font-family: "Unbounded", "Space Grotesk", sans-serif;
+    font-weight: 700; font-size: 44px; line-height: 1;
+    letter-spacing: -0.03em; margin-top: 8px;
+  }
+
+  /* --- View entrance --- */
+  .view { animation: viewIn .6s var(--ease) both; }
+  @keyframes viewIn {
+    0%   { opacity: 0; transform: translateY(14px); filter: blur(4px); }
+    100% { opacity: 1; transform: translateY(0); filter: blur(0); }
+  }
+
+  /* --- Caret for "typing" status --- */
+  .caret::after {
+    content: "▮"; margin-left: 4px; color: var(--accent);
+    animation: blink 1s steps(2) infinite;
+  }
+
+  /* --- Scrollbars --- */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--line-hi); border-radius: 0; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--ink-ghost); }
+
+  /* --- Rewrite log entry --- */
+  .log-entry {
+    border: 1px solid var(--line);
+    padding: 14px; background: rgba(236,237,240,0.012);
+    font-size: 12px;
+  }
+  .log-entry.reject { border-color: var(--danger); background: rgba(255,71,87,0.04); }
+  .log-entry .orig  { color: var(--ink-dim); font-style: italic; }
+  .log-entry .new   { color: var(--ink); margin-top: 6px; }
+  .log-entry .head {
+    display: flex; align-items: center; gap: 10px;
+    margin-bottom: 8px;
+  }
+
+  /* Locked chip */
+  .locked-chip {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 3px 8px; border: 1px solid var(--violet);
+    color: var(--violet);
+    font-family: "JetBrains Mono", monospace;
+    font-size: 10px; letter-spacing: 0.08em;
+  }
+
+  /* Score delta colors */
+  .v-accent { color: var(--accent); }
+  .v-violet { color: var(--violet); }
+  .v-ok     { color: var(--ok); }
+  .v-err    { color: var(--danger); }
+
+  /* Angle-clipped chip CTA hovering variant */
+  .ghost-btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 10px 14px;
+    border: 1px solid var(--line-hi);
+    color: var(--ink);
+    font-family: "JetBrains Mono", monospace;
+    font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase;
+    background: transparent; cursor: pointer;
+    transition: color .2s, border-color .2s;
+  }
+  .ghost-btn:hover { color: var(--accent); border-color: var(--accent); }
+
+  /* utility */
+  .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+</style>
+</head>
+<body class="min-h-full antialiased">
+
+<canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+<div class="relative z-10 min-h-screen flex flex-col">
+
+  <!-- ============ TOPBAR ============ -->
+  <header class="flex items-center justify-between px-8 py-5 border-b border-[var(--line)]">
+    <div class="flex items-center gap-3">
+      <div class="h-9 w-9 border border-[var(--line-hi)] flex items-center justify-center relative"
+           style="clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px);">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.7">
+          <path d="M3 20L12 4l9 16M7 14h10"/>
+        </svg>
+      </div>
+      <div>
+        <p class="display font-bold text-[15px] tracking-tight leading-none">ATS.TAILOR</p>
+        <p class="meta mt-1.5">CINEMATIC CAREER ARCHITECT</p>
+      </div>
+    </div>
+    <div class="hidden md:flex items-center gap-5 meta">
+      <span id="provider-badge" class="hidden items-center gap-2">
+        <span class="h-1.5 w-1.5 rounded-full bg-[var(--accent)]" style="box-shadow:0 0 8px var(--accent-glow)"></span>
+        <span>SYS::ONLINE</span>
+      </span>
+      <span id="provider-label">connecting…</span>
+      <button id="btn-history" type="button"
+        class="px-3 py-1.5 border border-[var(--line-hi)] hover:bg-[rgba(0,240,255,0.06)] transition-colors meta">
+        HISTORY
+      </button>
+      <span id="clock">--:--:-- UTC</span>
+    </div>
+  </header>
+
+  <!-- ============ STEPPER ============ -->
+  <nav class="px-8 py-5 border-b border-[var(--line)]">
+    <ol class="flex items-center gap-4 meta">
+      <li class="step-item flex items-center gap-2" data-step="1" data-active="current">
+        <span class="step-dot">1</span>
+        <span>INTAKE</span>
+      </li>
+      <li class="flex-1 h-px bg-[var(--line)]"></li>
+      <li class="step-item flex items-center gap-2" data-step="2" data-active="future">
+        <span class="step-dot">2</span>
+        <span>COMPILE</span>
+      </li>
+      <li class="flex-1 h-px bg-[var(--line)]"></li>
+      <li class="step-item flex items-center gap-2" data-step="3" data-active="future">
+        <span class="step-dot">3</span>
+        <span>REVIEW</span>
+      </li>
+      <li class="flex-1 h-px bg-[var(--line)]"></li>
+      <li class="step-item flex items-center gap-2" data-step="4" data-active="future">
+        <span class="step-dot">4</span>
+        <span>DEPLOY</span>
+      </li>
+    </ol>
+  </nav>
+
+  <main class="flex-1 px-6 md:px-10 py-12">
+
+    <!-- ============ VIEW: UPLOAD ============ -->
+    <section id="view-upload" class="view max-w-6xl mx-auto">
+
+      <!-- HERO -->
+      <div class="relative mb-14">
+        <div class="absolute inset-0 flex items-center justify-center pointer-events-none opacity-60">
+          <div class="ring" style="width: 540px; height: 540px;"></div>
+          <div class="ring reverse absolute" style="width: 380px; height: 380px;"></div>
+          <div class="ring solid absolute" style="width: 220px; height: 220px; border-color: var(--line);"></div>
+        </div>
+        <div class="relative text-center py-14">
+          <p class="meta mb-6">// FUTURE.TENSE // BUILD 026 — ATS TAILOR</p>
+          <h1 class="display font-[900] leading-[0.92] tracking-[-0.035em]"
+              style="font-size: clamp(42px, 8vw, 108px);">
+            <span data-split data-split-delay="60">REWRITE.</span><br>
+            <span data-split data-split-delay="60" class="v-accent">NEVER FABRICATE.</span>
+          </h1>
+          <p class="mt-8 text-[var(--ink-dim)] max-w-xl mx-auto leading-relaxed">
+            Adversarial agents pass your CV through two hard rules — preserve locked
+            facts, stay within the candidate's activity shape. Everything else is
+            fair game. Cinematic render. ATS-optimised.
+          </p>
+          <div class="mt-7 flex items-center justify-center gap-3 flex-wrap">
+            <span class="tag dot hot">7 AGENTS</span>
+            <span class="tag dot">2 RULES</span>
+            <span class="tag dot ok">ATS READY</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- INTAKE GRID -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+
+        <!-- CV -->
+        <div class="panel p-7 relative">
+          <span class="c3"></span><span class="c4"></span>
+          <div class="flex items-start justify-between mb-5">
+            <div>
+              <p class="meta">// INTAKE_01</p>
+              <h3 class="display font-bold text-xl mt-1">Source CV</h3>
+            </div>
+            <span class="tag">PDF · DOCX · TXT</span>
+          </div>
+
+          <label id="drop-zone" class="drop-zone flex flex-col items-center justify-center h-64 border border-dashed border-[var(--line-hi)] cursor-pointer">
+            <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.2">
+              <path d="M12 4v12M6 10l6-6 6 6M4 20h16"/>
+            </svg>
+            <p class="display font-bold text-lg mt-4">Drag &amp; drop</p>
+            <p class="meta mt-3">[+] OR CLICK TO BROWSE — 10 MB MAX</p>
+            <input id="cv-input" type="file" accept=".pdf,.docx,.txt,.md" class="hidden" />
+          </label>
+
+          <div id="cv-status" class="hidden mt-4 p-3 border border-[var(--ok)] items-center gap-3">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--ok)" stroke-width="2"><path d="M5 13l4 4 10-10"/></svg>
+            <div class="flex-1 min-w-0">
+              <p class="text-sm font-semibold truncate" id="cv-filename"></p>
+              <p class="meta" id="cv-meta"></p>
+            </div>
+            <button id="cv-clear" class="ghost-btn">REPLACE</button>
+          </div>
+
+          <button id="cv-paste-toggle" class="mt-4 meta text-[var(--ink-dim)] hover:text-[var(--accent)] block">[+] PASTE AS TEXT</button>
+          <textarea id="cv-paste" class="hidden mt-3 h-32" placeholder="Paste CV text…"></textarea>
+        </div>
+
+        <!-- JD -->
+        <div class="panel p-7 relative">
+          <span class="c3"></span><span class="c4"></span>
+          <div class="flex items-start justify-between mb-5">
+            <div>
+              <p class="meta">// INTAKE_02</p>
+              <h3 class="display font-bold text-xl mt-1">Target role</h3>
+            </div>
+            <span class="tag">JOB DESCRIPTION</span>
+          </div>
+          <textarea id="jd-input" class="h-64" placeholder="Paste the full JD. Responsibilities, required skills, must-haves — the more signal, the sharper the tailoring."></textarea>
+          <div class="mt-3 flex items-center justify-between flex-wrap gap-3">
+            <button id="jd-sample" class="meta text-[var(--ink-dim)] hover:text-[var(--accent)]">[+] LOAD EXAMPLE // AUTOMOTIVE RELIABILITY</button>
+            <span class="meta"><span id="jd-chars">0</span> CHARS</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- TEMPLATE PICKER -->
+      <div class="panel p-7 mt-5 relative">
+        <span class="c3"></span><span class="c4"></span>
+        <div class="flex items-start justify-between mb-5">
+          <div>
+            <p class="meta">// LENS_03</p>
+            <h3 class="display font-bold text-xl mt-1">Render template</h3>
+          </div>
+          <span class="tag">LATEX-GRADE OUTPUT</span>
+        </div>
+        <div id="template-picker" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </div>
+
+      <!-- CTA ROW -->
+      <div class="mt-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-5">
+        <p class="meta text-[var(--ink-dim)] max-w-md leading-relaxed normal-case tracking-wide">
+          <span class="text-[var(--accent)]">//</span>
+          Files stay local. Only extracted text reaches the model. Every rewrite cites its source span.
+        </p>
+        <button id="run-btn" disabled data-magnetic data-magnetic-strength="16" data-magnetic-radius="180" class="btn-cta">
+          <span>INITIATE // TAILOR</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- ============ VIEW: PROGRESS ============ -->
+    <section id="view-progress" class="view hidden max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-5">
+
+      <!-- PIPELINE -->
+      <div class="lg:col-span-4 panel p-6 relative">
+        <span class="c3"></span><span class="c4"></span>
+        <div class="sweep"></div>
+        <div class="flex items-baseline justify-between">
+          <p class="meta">// PIPELINE</p>
+          <p class="meta" id="progress-label">0 / 11</p>
+        </div>
+        <div class="seg-bar" id="seg-bar"></div>
+        <ol id="agent-list"></ol>
+      </div>
+
+      <!-- MIDDLE: LIVE LOG -->
+      <div class="lg:col-span-5 space-y-5">
+        <div class="panel p-6 relative">
+          <span class="c3"></span><span class="c4"></span>
+          <div class="flex items-center justify-between mb-3">
+            <p class="meta">// FACT_LOCKER · NEVER REWRITTEN</p>
+            <span class="tag hot">LOCKED_FACTS</span>
+          </div>
+          <div id="locked-chips" class="flex flex-wrap gap-2">
+            <span class="meta">WAITING FOR FACT LOCKER…</span>
+          </div>
+        </div>
+
+        <div class="panel p-6 relative">
+          <span class="c3"></span><span class="c4"></span>
+          <div class="flex items-baseline justify-between mb-4">
+            <p class="meta">// LIVE_LOG · REWRITE STREAM</p>
+            <span id="log-meta" class="meta">—</span>
+          </div>
+          <div id="rewrite-log" class="space-y-3 max-h-[520px] overflow-y-auto pr-2">
+            <p class="meta italic">AGENTS WILL EMIT DECISIONS HERE AS THEY RUN…</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: VERIFIER HUD -->
+      <div class="lg:col-span-3 space-y-5">
+        <div class="panel p-6 halo relative">
+          <span class="c3"></span><span class="c4"></span>
+          <p class="meta">// VERIFIER</p>
+          <p class="display font-[900] tracking-[-0.05em] mt-3 v-accent"
+             style="font-size: 72px; line-height: 1;">
+            <span id="halluc-count">0</span>
+          </p>
+          <p class="meta mt-2">HALLUCINATIONS BLOCKED</p>
+          <div class="grid grid-cols-2 gap-2 mt-5">
+            <div class="stat" style="padding:12px">
+              <p class="meta">VERIFIED</p>
+              <p class="mono font-bold text-xl mt-1" id="verif-count">0</p>
+            </div>
+            <div class="stat" style="padding:12px">
+              <p class="meta">RETRIED</p>
+              <p class="mono font-bold text-xl mt-1" id="retry-count">0</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel p-6 relative">
+          <span class="c3"></span><span class="c4"></span>
+          <p class="meta mb-3">// STATUS</p>
+          <p id="status-line" class="text-sm leading-relaxed caret">BOOTING PIPELINE…</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ VIEW: RESULTS ============ -->
+    <section id="view-results" class="view hidden max-w-6xl mx-auto space-y-5">
+
+      <!-- HEADER -->
+      <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
+        <div>
+          <p class="meta v-ok">// MISSION.COMPLETE</p>
+          <h2 class="display font-[900] tracking-[-0.03em] mt-3 leading-[0.95]"
+              style="font-size: clamp(32px, 5vw, 56px);" id="result-title">
+            YOUR CV<br>HAS BEEN TAILORED.
+          </h2>
+          <p class="meta mt-4 normal-case tracking-wide text-[var(--ink-dim)]" id="result-subtitle">—</p>
+        </div>
+        <div class="flex items-center gap-2 flex-wrap">
+          <a id="dl-pdf" href="#" download class="btn-cta" data-magnetic data-magnetic-strength="14" data-magnetic-radius="150">
+            <span>EXPORT // PDF</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4v12M6 10l6 6 6-6M4 20h16"/></svg>
+          </a>
+          <a id="dl-ats" href="#" download class="chip">ATS.TXT</a>
+          <button id="restart-btn" class="chip">RESTART</button>
+        </div>
+      </div>
+
+      <!-- TEMPLATE SWITCHER -->
+      <div class="panel p-5 flex items-center gap-4 flex-wrap relative">
+        <span class="c3"></span><span class="c4"></span>
+        <p class="meta">// LENS</p>
+        <div id="results-template-switcher" class="flex gap-2 flex-wrap"></div>
+      </div>
+
+      <!-- PREVIEW -->
+      <div class="preview-shell relative">
+        <span class="c3"></span><span class="c4"></span>
+        <div class="absolute top-2 left-4 meta v-accent">// PREVIEW.FRAME</div>
+        <div class="absolute top-2 right-4 meta">A4 · LIVE · NATIVE PDF VIEWER</div>
+        <iframe id="preview-frame" class="w-full bg-white" style="height: 1180px; border: 0;"
+                title="Tailored resume PDF"></iframe>
+        <div id="preview-loading" class="hidden absolute inset-0 flex flex-col items-center justify-center gap-3"
+             style="background: rgba(0,0,0,0.55); backdrop-filter: blur(2px); pointer-events: none;">
+          <div class="meta v-accent">RENDERING PDF…</div>
+          <div class="seg-bar" style="width: 240px;">
+            <span class="on"></span><span class="on"></span><span class="on"></span><span></span>
+            <span></span><span></span><span></span><span></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- INSPECTION (open by default) -->
+      <details class="panel p-6 group relative" open>
+        <span class="c3"></span><span class="c4"></span>
+        <summary class="cursor-pointer flex items-center justify-between list-none">
+          <div class="flex items-center gap-3 flex-wrap">
+            <p class="meta">// INSPECT · HOW IT WAS TAILORED</p>
+            <span id="summary-chips" class="hidden md:flex items-center gap-2 meta"></span>
+          </div>
+          <svg class="group-open:rotate-180 transition" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+        </summary>
+
+        <div class="mt-6 grid grid-cols-1 lg:grid-cols-3 gap-4">
+          <div class="stat">
+            <p class="meta">OVERALL MATCH</p>
+            <p class="v v-accent">
+              <span id="score-overall">0</span><span style="font-size:22px; opacity:.6">%</span>
+            </p>
+            <div class="grid grid-cols-2 gap-3 mt-6">
+              <div><p class="meta">ATS KEY</p><p class="mono font-bold text-xl mt-1" id="score-ats">—</p></div>
+              <div><p class="meta">EVIDENCE</p><p class="mono font-bold text-xl mt-1" id="score-evidence">—</p></div>
+              <div><p class="meta">HONESTY</p><p class="mono font-bold text-xl mt-1" id="score-honesty">—</p></div>
+              <div><p class="meta">HALLUC</p><p class="mono font-bold text-xl mt-1" id="score-halluc">—</p></div>
+            </div>
+          </div>
+
+          <div class="stat">
+            <p class="meta">// HONEST_GAPS</p>
+            <p class="text-[11px] text-[var(--ink-dim)] mt-2 leading-relaxed">
+              JD keywords we refused to fabricate into your CV.
+            </p>
+            <ul id="gaps-list" class="space-y-2 text-sm mt-4"></ul>
+          </div>
+
+          <div class="stat">
+            <div class="flex items-center justify-between">
+              <p class="meta">// REWRITTEN_BULLETS</p>
+              <span class="meta" id="bullets-count">—</span>
+            </div>
+            <div id="bullets-list" class="space-y-2 mt-4 max-h-[340px] overflow-y-auto pr-1"></div>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <!-- ============ VIEW: HISTORY ============ -->
+    <section id="view-history" class="view hidden max-w-6xl mx-auto">
+      <div class="flex items-end justify-between mb-8">
+        <div>
+          <h1 class="display text-[44px] font-bold tracking-tight leading-none">HISTORY</h1>
+          <p class="meta mt-3" id="history-subtitle">YOUR SAVED TAILORING RUNS</p>
+        </div>
+        <button id="history-close" type="button"
+          class="px-4 py-2 border border-[var(--line-hi)] hover:bg-[rgba(0,240,255,0.06)] meta transition-colors">
+          &larr; BACK
+        </button>
+      </div>
+      <div id="history-list" class="panel p-2">
+        <p class="meta p-6" id="history-empty">LOADING…</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="border-t border-[var(--line)] px-8 py-5 flex items-center justify-between meta flex-wrap gap-3">
+    <p>ATS.TAILOR // TRUTHFUL AGENT PIPELINE // POWERED BY <span class="v-accent" id="footer-provider">AZURE.AI.FOUNDRY</span></p>
+    <p>LOCKED_FACTS + RELEVANCE · TWO-RULE GUARDRAILS</p>
+  </footer>
+</div>
+
+<script src="/motion.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>
